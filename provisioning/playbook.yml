@@ -1,0 +1,17 @@
+---
+- name: Validate VyOS Router
+  hosts: mcterouters
+  gather_facts: false
+  become: false
+
+  tasks:
+    - name: Verify Ansible connectivity
+      ansible.builtin.ping:
+
+    - name: Verify network interfaces
+      ansible.builtin.command: ip -br -4 addr
+      changed_when: false
+
+    - name: Verify privilege escalation
+      ansible.builtin.command: sudo -n true
+      changed_when: false
