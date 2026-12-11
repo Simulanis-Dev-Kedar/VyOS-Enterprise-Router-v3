@@ -1,0 +1,36 @@
+name: mcte-vyos-v13-fresh-test
+
+hosts:
+  - name: vyos
+    base_box:
+      image: VyOS-Enterprise-Router-v1.3
+      mgmt_user: vyos
+    flavor: mcte.webdashboard
+    hidden: true
+
+routers:
+  - name: edge
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: debian
+    flavor: standard.small
+    hidden: false
+
+networks:
+  - name: lan
+    cidr: 10.50.20.0/24
+
+net_mappings:
+  - host: vyos
+    network: lan
+    ip: 10.50.20.10
+
+router_mappings:
+  - router: edge
+    network: lan
+    ip: 10.50.20.1
+
+groups:
+  - name: mcterouters
+    nodes:
+      - vyos
